@@ -11,6 +11,7 @@ import {
   buildVerifiedOrder
 } from '../src/github-store.js';
 import { createStoreApp } from '../src/server.js';
+import workerEntry, { stripImageMetadataBytes } from '../src/worker.js';
 import { runValidation } from '../scripts/validate-repo.js';
 
 // Minimal valid 1x1 PNG bytes
@@ -274,4 +275,34 @@ test('Input validators reject tampered negative prices and oversold quantities',
       [{ id: 'p1', sku: 'P1', name: 'Battery', price: 100000, stock: 2 }]
     )
   );
+});
+
+test('Cloudflare Worker entrypoint handles /api/health, auth guards, and edge EXIF stripping', async () => {
+  // Verify edge Uint8Array EXIF stripper
+  const soi = new Uint8Array([0xff, 0xd8]);
+  const app1 = new Uint8Array([0xff, 0xe1, 0x00, 0x0a, 0x45, 0x78, 0x69, 0x66, 0x00, 0x00, 0x47, 0x50]);
+  const eos = new Uint8Array([0xff, 0xda, 0x01, 0x02, 0xff, 0xd9]);
+  const combined = new Uint8Array(soi.length + app1.length + eos.length);
+  combined.set(soi, 0);
+  combined.set(app1, soi.length);
+  combined.set(eos, soi.length + app1.length);
+  const stripped = stripImageMetadataBytes(combined);
+  assert.equal(stripped.length, soi.length + eos.length);
+
+  // Verify Worker /api/health & admin guard
+  const healthRes = await workerEntry.fetch(new Request('https://store.sornix.com.ng/api/health'), {
+    GITHUB_REPO: 'sornixexpress/Sornixestore',
+    GITHUB_BRANCH: 'main',
+    STORAGE_GITHUB_TOKEN: 'ghp_test',
+    ADMIN_KEY: 'worker-secret'
+  });
+  assert.equal(healthRes.status, 200);
+  const healthJson = await healthRes.json();
+  assert.equal(healthJson.service, 'sornix-estore-worker');
+  assert.equal(healthJson.storage.githubConnected, true);
+
+  const unauthOrders = await workerEntry.fetch(new Request('https://store.sornix.com.ng/api/orders'), {
+    ADMIN_KEY: 'worker-secret'
+  });
+  assert.equal(unauthOrders.status, 401);
 });

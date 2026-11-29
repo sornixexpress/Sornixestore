@@ -64,11 +64,33 @@ By default during local development (`STORAGE_MODE=local`), writes go to your lo
 2. Scope it **only** to repository `sornixexpress/Sornixestore`.
 3. Under **Repository permissions**, grant **Contents: Read and write**.
 
-### 2A. Deploy on Cloudflare Workers (Free Tier — Recommended alongside `sornix-wifi`)
+### 2A. Publish Automatically to Cloudflare Workers (Zero-Touch via GitHub or Cloudflare Dashboard)
+
+You have **two** zero-CLI ways to publish directly from GitHub to Cloudflare:
+
+#### Option 1 — Cloudflare Dashboard Native Git Integration (Fastest, No Secrets Copy-Paste for Deploy)
+1. Merge the open PR into `main` on GitHub.
+2. Open **[Cloudflare Dashboard](https://dash.cloudflare.com/) → Compute (Workers) → Workers & Pages → Create → Import a repository**.
+3. Select **`sornixexpress/Sornixestore`** (`main` branch). Cloudflare automatically reads `wrangler.toml` (`name = "sornix-estore"`, `main = "src/worker.js"`, `[assets] directory = "public"`).
+4. In the Worker's **Settings → Variables and Secrets**, add two encrypted secrets:
+   * `STORAGE_GITHUB_TOKEN` — Fine-grained GitHub token with **Contents: Read & Write** on `sornixexpress/Sornixestore`
+   * `ADMIN_KEY` — Your password for `/admin.html`
+5. *(Optional)* Attach `store.sornix.com.ng` under **Settings → Domains & Routes**.
+
+#### Option 2 — GitHub Actions Auto-Deploy (`.github/workflows/deploy-cloudflare.yml`)
+Every push to `main` (or manual **Actions → Deploy to Cloudflare Workers → Run workflow**) automatically runs tests and executes `npx wrangler deploy`:
+1. In **GitHub → `sornixexpress/Sornixestore` → Settings → Secrets and variables → Actions**, add:
+   * `CLOUDFLARE_API_TOKEN` — Cloudflare API Token using the **"Edit Cloudflare Workers"** template
+   * `CLOUDFLARE_ACCOUNT_ID` — Your 32-character Cloudflare Account ID
+   * `STORAGE_GITHUB_TOKEN` — Fine-grained GitHub token (`Contents: Read & Write` on `Sornixestore`)
+   * `ADMIN_KEY` — Your `/admin.html` password
+2. Merge PR / push to `main` (or click **Run workflow** in the GitHub Actions tab).
+
+#### Option 3 — Local CLI Deploy
 ```bash
-npx wrangler secret put GITHUB_TOKEN
+npx wrangler secret put STORAGE_GITHUB_TOKEN
 npx wrangler secret put ADMIN_KEY
-npx wrangler deploy
+npm run deploy:cloudflare
 ```
 
 ### 2B. Run on Any Node.js Host
