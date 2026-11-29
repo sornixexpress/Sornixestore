@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sornix Estore — Solar Inverters, LiFePO4 Batteries & Smart Security</title>
+  <meta name="description" content="Sornix Express Estore — Pure Sine Wave Inverters, 51.2V LiFePO4 Lithium Batteries, Portable Powerpacks, CCTV, Remote Gates & Smart Automation in Lagos, Nigeria." />
+  <link rel="icon" type="image/png" href="/assets/brand/favicon.png" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="topbar" id="deliveryBanner">
+    Same-day dispatch in Lagos • Genuine Powermax Inverters &amp; UN3480 Certified LiFePO4 Batteries
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="brand-link">
+        <picture>
+          <source srcset="/assets/brand/sornix-mark.webp" type="image/webp" />
+          <img src="/assets/brand/sornix-mark.png" alt="Sornix Smart Technology" class="brand-logo" />
+        </picture>
+        <div class="brand-meta">
+          <span class="brand-title" id="storeTitle">Sornix Estore</span>
+          <span class="brand-sub" id="storeTagline">Home of Smart Technology</span>
+        </div>
+      </a>
+
+      <div class="header-actions">
+        <a href="/admin.html" class="storage-pill" id="storageBadge" title="GitHub Repository-Backed Storefront">
+          <span class="dot"></span>
+          <span id="storageLabel">GitHub DB Ready</span>
+        </a>
+        <a href="#track-order" class="btn btn-sm">Track Order</a>
+        <a href="/admin.html" class="btn btn-sm">Admin</a>
+        <button type="button" class="btn btn-primary" id="openCartBtn">
+          Cart <span class="cart-badge" id="cartCount">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-card">
+        <div>
+          <span class="eyebrow">Lagos Warehouse Ready • Nationwide Delivery</span>
+          <h1>Uninterrupted Solar Power &amp; Smart Security Systems</h1>
+          <p id="heroSubtitle">
+            Shop genuine Powermax pure sine wave inverters, 15.36kWh LiFePO4 battery banks, plug-and-play power stations, and Sornix smart automation. Catalog, orders, and uploads are versioned directly on GitHub.
+          </p>
+          <div class="hero-cta-row">
+            <a href="#catalog" class="btn btn-brand">Browse Inventory</a>
+            <a href="#track-order" class="btn">Check Order Status</a>
+          </div>
+
+          <div class="trust-grid">
+            <div class="trust-item">
+              <strong>6,000+ Cycles</strong>
+              <span>Grade-A LiFePO4 Cells</span>
+            </div>
+            <div class="trust-item">
+              <strong>Pure Sine Wave</strong>
+              <span>Appliance-Safe Output</span>
+            </div>
+            <div class="trust-item">
+              <strong>Sornix Certified</strong>
+              <span>Engineering &amp; Install Support</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-showcase">
+          <picture>
+            <source srcset="/assets/brand/sornix-logo-full.webp" type="image/webp" />
+            <img src="/assets/brand/sornix-logo-full.png" alt="Sornix — Home of Smart Technology: Automation, CCTV, Remote Gates, Electric Fence" />
+          </picture>
+        </div>
+      </div>
+    </section>
+
+    <section id="catalog">
+      <div class="toolbar">
+        <div class="category-pills" id="categoryPills" role="tablist" aria-label="Product categories"></div>
+        <input
+          type="text"
+          id="searchInput"
+          class="search-input"
+          placeholder="Search inverter, 15kWh battery, SKU..."
+          aria-label="Search products"
+        />
+      </div>
+
+      <div id="catalogStatus" class="alert" hidden></div>
+      <div class="product-grid" id="productGrid"></div>
+    </section>
+
+    <section class="section-card" id="warehouseSection">
+      <h2>Verified Lagos Warehouse Inventory</h2>
+      <p style="color: var(--text-muted); margin-top: -6px; margin-bottom: 16px;">
+        Factory-crated UN3480 Lithium Iron Phosphate batteries and Powermax solar inverters inspected and ready for immediate dispatch or bulk dealer pickup.
+      </p>
+      <div class="warehouse-grid" id="warehouseGrid"></div>
+    </section>
+
+    <section class="section-card" id="track-order">
+      <h2>Track Your Order</h2>
+      <p style="color: var(--text-muted); margin-top: -6px;">
+        Enter your Sornix Order ID (for example <code>SX-20261124-A1B2C3</code>) to inspect live fulfillment status from the GitHub order store.
+      </p>
+      <form id="trackOrderForm" style="display: flex; gap: 10px; flex-wrap: wrap; max-width: 540px;">
+        <input type="text" id="trackOrderIdInput" placeholder="SX-YYYYMMDD-XXXXXX" style="flex: 1; min-width: 220px;" required />
+        <button type="submit" class="btn btn-primary">Lookup Status</button>
+      </form>
+      <div id="trackOrderResult" style="margin-top: 14px;"></div>
+    </section>
+  </main>
+
+  <!-- Cart & Checkout Drawer -->
+  <div class="drawer-backdrop" id="cartBackdrop" hidden>
+    <aside class="drawer" aria-label="Shopping Cart and Checkout">
+      <div class="drawer-header">
+        <h2 style="margin: 0; font-size: 1.2rem;">Your Cart &amp; Checkout</h2>
+        <button type="button" class="btn btn-sm" id="closeCartBtn">Close ✕</button>
+      </div>
+
+      <div id="cartItemsContainer"></div>
+
+      <div id="cartSummary" style="padding: 14px 0; border-bottom: 1px solid var(--border);" hidden>
+        <div style="display: flex; justify-content: space-between; font-size: 1.1rem; font-weight: 800;">
+          <span>Total</span>
+          <span id="cartSubtotal" style="color: var(--accent-amber);">₦0</span>
+        </div>
+      </div>
+
+      <form id="checkoutForm" class="form-grid" hidden>
+        <h3 style="margin: 8px 0 0; font-size: 1rem;">Customer &amp; Delivery Details</h3>
+
+        <div>
+          <label for="custName">Full Name *</label>
+          <input type="text" id="custName" required placeholder="e.g. Chinedu Okafor" />
+        </div>
+
+        <div class="form-row-2">
+          <div>
+            <label for="custPhone">Phone / WhatsApp *</label>
+            <input type="tel" id="custPhone" required placeholder="e.g. 0803 000 0000" />
+          </div>
+          <div>
+            <label for="custState">State *</label>
+            <input type="text" id="custState" value="Lagos" required />
+          </div>
+        </div>
+
+        <div>
+          <label for="custEmail">Email (Optional)</label>
+          <input type="email" id="custEmail" placeholder="you@example.com" />
+        </div>
+
+        <div>
+          <label for="custAddress">Delivery Street Address *</label>
+          <textarea id="custAddress" required placeholder="House number, street, landmark, LGA"></textarea>
+        </div>
+
+        <div>
+          <label for="paymentMethod">Payment &amp; Fulfillment Method</label>
+          <select id="paymentMethod">
+            <option value="whatsapp">Order &amp; Confirm Invoice on WhatsApp</option>
+            <option value="bank_transfer">Bank Transfer (Upload Optional Receipt)</option>
+            <option value="pod_lagos">Pay on Delivery (Lagos Inspection)</option>
+          </select>
+        </div>
+
+        <div id="receiptUploadGroup" hidden>
+          <label for="receiptFile">Upload Payment Receipt (Stored in GitHub `public/uploads/receipts/`)</label>
+          <input type="file" id="receiptFile" accept="image/png,image/jpeg,image/webp" />
+          <small id="receiptUploadStatus" style="color: var(--text-muted); display: block; margin-top: 4px;"></small>
+        </div>
+
+        <div>
+          <label for="orderNotes">Installation / Delivery Notes</label>
+          <input type="text" id="orderNotes" placeholder="Need Sornix engineer installation? Mention here." />
+        </div>
+
+        <div id="checkoutAlert" class="alert" hidden></div>
+
+        <button type="submit" class="btn btn-primary" id="submitOrderBtn">
+          Place Order &amp; Save to Store
+        </button>
+      </form>
+
+      <div id="orderConfirmation" hidden style="margin-top: 16px;"></div>
+    </aside>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container" style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px;">
+      <div>
+        <strong style="color: var(--text);">Sornix Express — Home of Smart Technology</strong><br />
+        <span>Automation • Solar &amp; Inverters • CCTV • Remote Gates • Electric Fence</span>
+      </div>
+      <div>
+        <span>GitHub-Backed Webstore Architecture (`data/*.json` + `public/uploads/*`)</span><br />
+        <a href="/admin.html">Open Store Admin Dashboard →</a>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

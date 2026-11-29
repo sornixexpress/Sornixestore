@@ -1,0 +1,34 @@
+{
+  "storeName": "Sornix Estore",
+  "tagline": "Home of Smart Technology",
+  "subtitle": "Solar Inverters • LiFePO4 Batteries • CCTV • Remote Gates • Electric Fence",
+  "currency": "NGN",
+  "currencySymbol": "₦",
+  "whatsappNumber": "2348000000000",
+  "supportEmail": "sales@sornix.com.ng",
+  "location": "Lagos, Nigeria",
+  "deliveryNote": "Same-day dispatch in Lagos • Nationwide delivery & professional installation available",
+  "bankTransfer": {
+    "bankName": "Moniepoint / Commercial Bank",
+    "accountName": "Sornix Express",
+    "accountNumber": "Contact via WhatsApp to confirm invoice"
+  },
+  "categories": [
+    { "id": "all", "label": "All Products" },
+    { "id": "inverters", "label": "Solar & Sine Wave Inverters" },
+    { "id": "batteries", "label": "LiFePO4 Batteries" },
+    { "id": "powerpacks", "label": "Portable Powerpacks" },
+    { "id": "wholesale", "label": "Wholesale & Bundles" },
+    { "id": "security", "label": "Smart Security & Gates" }
+  ],
+  "gallery": [
+    {
+      "title": "UN3480 Crated LiFePO4 & Inverter Warehouse Stock",
+      "image": "/assets/products/warehouse-stock-pallets.webp"
+    },
+    {
+      "title": "Powermax Inverter & Solar System Inventory",
+      "image": "/assets/products/warehouse-inverter-stacks.webp"
+    }
+  ]
+}

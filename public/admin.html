@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard — Sornix Estore (GitHub DB &amp; Uploads)</title>
+  <link rel="icon" type="image/png" href="/assets/brand/favicon.png" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="brand-link">
+        <img src="/assets/brand/sornix-mark.webp" alt="Sornix" class="brand-logo" />
+        <div class="brand-meta">
+          <span class="brand-title">Sornix Estore Admin</span>
+          <span class="brand-sub" id="adminStorageSub">GitHub Database &amp; Uploads Manager</span>
+        </div>
+      </a>
+      <div class="header-actions">
+        <a href="/" class="btn btn-sm">← Back to Storefront</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" style="padding-top: 26px; padding-bottom: 50px;">
+    <!-- Admin Key Gate -->
+    <section class="section-card">
+      <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 14px;">
+        <div style="flex: 1; min-width: 260px;">
+          <label for="adminKeyInput">Admin Access Key (`ADMIN_KEY` — default local dev key: `sornix-dev-admin`)</label>
+          <input type="password" id="adminKeyInput" placeholder="Enter ADMIN_KEY to unlock write/order access" />
+        </div>
+        <button type="button" class="btn btn-primary" id="unlockAdminBtn">Connect &amp; Load Orders</button>
+      </div>
+      <div id="adminStatusBanner" class="alert" hidden style="margin-top: 12px;"></div>
+    </section>
+
+    <!-- GitHub Upload & Add Product -->
+    <section class="section-card">
+      <h2>Add / Update Product (Commits to `data/products.json` &amp; `public/uploads/products/`)</h2>
+      <form id="productForm" class="form-grid">
+        <input type="hidden" id="prodId" />
+        <div class="form-row-2">
+          <div>
+            <label for="prodName">Product Title *</label>
+            <input type="text" id="prodName" required placeholder="e.g. Powermax 3.5kVA 24V Hybrid Inverter" />
+          </div>
+          <div>
+            <label for="prodSku">SKU *</label>
+            <input type="text" id="prodSku" required placeholder="e.g. PMX-INV-3500VA" />
+          </div>
+        </div>
+
+        <div class="form-row-2">
+          <div>
+            <label for="prodCategory">Category</label>
+            <select id="prodCategory">
+              <option value="inverters">Solar &amp; Sine Wave Inverters</option>
+              <option value="batteries">LiFePO4 Batteries</option>
+              <option value="powerpacks">Portable Powerpacks</option>
+              <option value="wholesale">Wholesale &amp; Bundles</option>
+              <option value="security">Smart Security &amp; Gates</option>
+            </select>
+          </div>
+          <div>
+            <label for="prodBadge">Highlight Badge</label>
+            <input type="text" id="prodBadge" placeholder="e.g. New Arrival / Best Seller" />
+          </div>
+        </div>
+
+        <div class="form-row-2">
+          <div>
+            <label for="prodPrice">Price (NGN) *</label>
+            <input type="number" id="prodPrice" min="1" required placeholder="350000" />
+          </div>
+          <div>
+            <label for="prodStock">Available Stock *</label>
+            <input type="number" id="prodStock" min="0" value="10" required />
+          </div>
+        </div>
+
+        <div class="form-row-2">
+          <div>
+            <label for="prodImageFile">Upload Product Photo (Auto EXIF-stripped → GitHub `public/uploads/products/`)</label>
+            <input type="file" id="prodImageFile" accept="image/webp,image/png,image/jpeg" />
+            <small id="prodUploadHint" style="color: var(--text-muted); display: block; margin-top: 4px;"></small>
+          </div>
+          <div>
+            <label for="prodImageUrl">Image Path / GitHub URL *</label>
+            <input type="text" id="prodImageUrl" required placeholder="/uploads/products/... or /assets/products/..." />
+          </div>
+        </div>
+
+        <div>
+          <label for="prodDesc">Short Description</label>
+          <textarea id="prodDesc" placeholder="Concise summary of capacity, warranty, and ideal use-case..."></textarea>
+        </div>
+
+        <div>
+          <label for="prodSpecs">Key Specifications (One bullet per line)</label>
+          <textarea id="prodSpecs" placeholder="Rated Output: 3500VA / 24V&#10;MPPT Solar Charger: 80A"></textarea>
+        </div>
+
+        <div style="display: flex; gap: 10px;">
+          <button type="submit" class="btn btn-primary">Save Product to GitHub Store</button>
+          <button type="button" class="btn" id="resetProdFormBtn">Clear Form</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Catalog Table -->
+    <section class="section-card">
+      <h2>Current Catalog (`data/products.json`)</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>SKU</th>
+              <th>Product</th>
+              <th>Category</th>
+              <th>Price</th>
+              <th>Stock</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="adminProductsBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Orders Table -->
+    <section class="section-card">
+      <h2>Customer Orders (`data/orders/index.json`)</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Order ID</th>
+              <th>Date</th>
+              <th>Customer</th>
+              <th>Total</th>
+              <th>Method</th>
+              <th>Status</th>
+              <th>Update</th>
+            </tr>
+          </thead>
+          <tbody id="adminOrdersBody">
+            <tr><td colspan="7" style="color: var(--text-muted);">Enter your Admin Key above to view and manage customer orders.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Store Settings -->
+    <section class="section-card">
+      <h2>Store Contact &amp; WhatsApp Settings (`data/settings.json`)</h2>
+      <form id="settingsForm" class="form-grid">
+        <div class="form-row-2">
+          <div>
+            <label for="setWhatsapp">WhatsApp Sales Number (International digits, e.g. 234803...)</label>
+            <input type="text" id="setWhatsapp" placeholder="2348000000000" />
+          </div>
+          <div>
+            <label for="setEmail">Support Email</label>
+            <input type="email" id="setEmail" placeholder="sales@sornix.com.ng" />
+          </div>
+        </div>
+        <div>
+          <label for="setDeliveryNote">Top Announcement Banner</label>
+          <input type="text" id="setDeliveryNote" />
+        </div>
+        <div>
+          <button type="submit" class="btn btn-primary">Update `data/settings.json`</button>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <script type="module" src="/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,102 @@
+{
+  "version": 1,
+  "updatedAt": "2026-11-24T00:00:00.000Z",
+  "products": [
+    {
+      "id": "sx-pmx-1500va-12v",
+      "sku": "PMX-INV-1500VA-12V",
+      "name": "Powermax 1500VA / 12V Pure Sine Wave Inverter UPS",
+      "category": "inverters",
+      "price": 245000,
+      "compareAtPrice": 280000,
+      "stock": 18,
+      "badge": "Best Seller",
+      "featured": true,
+      "image": "/assets/products/powermax-1500va-12v-inverter.webp",
+      "fallbackImage": "/assets/products/powermax-1500va-12v-inverter.jpg",
+      "shortDescription": "Heavy-duty 1500VA/12V pure sine wave long-backup UPS inverter with smart LCD display and selectable charging current.",
+      "specs": [
+        "Rated Capacity: 1500VA / 12V DC System",
+        "Waveform: Pure Sine Wave (safe for TVs, fridges, routers & laptops)",
+        "AC Charger: High-current 20A grid fast charging (Low/High selector)",
+        "Modes: Wide / Narrow UPS voltage window + Tubular / SMF battery mode"
+      ]
+    },
+    {
+      "id": "sx-pmx-powerpack-2600wh",
+      "sku": "PMX-PPK-1200W-2600WH",
+      "name": "Powermax Powerpack All-in-One Station (1200W / 2600Wh)",
+      "category": "powerpacks",
+      "price": 780000,
+      "compareAtPrice": 850000,
+      "stock": 12,
+      "badge": "Plug & Play",
+      "featured": true,
+      "image": "/assets/products/powermax-powerpack-1200w-2600wh.webp",
+      "shortDescription": "Compact all-in-one 1200W inverter with built-in 2.6kWh lithium energy storage — zero messy external battery wiring.",
+      "specs": [
+        "Continuous Output: 1200W Pure Sine Wave",
+        "Integrated Storage: 2,600Wh (2.6kWh) Lithium Battery",
+        "Display: Front digital SoC, load, and charging monitor",
+        "Ideal For: Apartments, clinics, Starlink/WiFi setups & home offices"
+      ]
+    },
+    {
+      "id": "sx-pmx-hybrid-solar",
+      "sku": "PMX-HYB-5KVA-48V",
+      "name": "Powermax HF Falcon Wall-Mount Hybrid Solar Inverter (230V MPPT)",
+      "category": "inverters",
+      "price": 595000,
+      "compareAtPrice": 650000,
+      "stock": 15,
+      "badge": "MPPT Solar",
+      "featured": true,
+      "image": "/assets/products/powermax-hybrid-solar-inverter.webp",
+      "shortDescription": "High-frequency wall-mount hybrid solar inverter with built-in MPPT solar charge controller and multi-parameter color LCD.",
+      "specs": [
+        "Output: 230V AC 50Hz Pure Sine Wave",
+        "Solar Input: Built-in high-voltage MPPT PV controller",
+        "Smart BMS Ready: Seamless 48V / 51.2V Lithium & Lead-Acid support",
+        "Protection: Overload, short-circuit, over-temperature & surge guard"
+      ]
+    },
+    {
+      "id": "sx-pmx-lifepo4-15kwh",
+      "sku": "PMX-LFP-51V-15360WH",
+      "name": "Powermax 51.2V 15,360Wh (15.36kWh) Standing LiFePO4 Battery",
+      "category": "batteries",
+      "price": 2650000,
+      "compareAtPrice": 2900000,
+      "stock": 8,
+      "badge": "15.36 kWh",
+      "featured": true,
+      "image": "/assets/products/powermax-lifepo4-51v-15360wh.webp",
+      "shortDescription": "Floor-standing 51.2V 300Ah (15.36kWh) Lithium Iron Phosphate battery bank on heavy-duty caster wheels with smart LCD BMS.",
+      "specs": [
+        "Nominal Voltage & Energy: 51.2V / 15,360Wh (15.36kWh)",
+        "Chemistry: Automotive-grade LiFePO4 (6,000+ deep cycles @ 80% DoD)",
+        "Smart BMS: Interactive LCD menu + CAN/RS485 inverter communication",
+        "Form Factor: Rolling floor-standing cabinet with UN3480 export crating"
+      ]
+    },
+    {
+      "id": "sx-pmx-wholesale-bundle",
+      "sku": "PMX-BDL-SOLAR-PRO",
+      "name": "Powermax Complete Hybrid Inverter + UN3480 LiFePO4 Dealer Pack",
+      "category": "wholesale",
+      "price": 3150000,
+      "compareAtPrice": 3495000,
+      "stock": 5,
+      "badge": "Bundle Save",
+      "featured": false,
+      "image": "/assets/products/powermax-wholesale-solar-bundle.webp",
+      "shortDescription": "Matched Powermax HF Falcon hybrid solar inverter paired with a crated 51.2V LiFePO4 lithium bank — ready for full-home backup or dealer orders.",
+      "specs": [
+        "Includes: HF Falcon Hybrid Inverter + 51.2V LiFePO4 Battery Bank",
+        "Packaging: Factory UN3480 certified wooden export crate",
+        "Installation: Optional Lagos & nationwide certified Sornix engineering install",
+        "Bulk Pricing: Contact Sornix Express for 3+ unit distributor discounts"
+      ]
+    }
+  ]
+}
