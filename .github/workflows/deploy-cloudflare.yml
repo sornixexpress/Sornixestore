@@ -1,0 +1,59 @@
+name: Deploy to Cloudflare Workers
+
+on:
+  push:
+    branches:
+      - main
+    # Prevent infinite deploy loops when the live Worker commits orders/uploads back to `data/` or `public/uploads/`
+    paths-ignore:
+      - "data/orders/**"
+      - "public/uploads/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  deployments: write
+
+jobs:
+  deploy:
+    name: Validate & Publish to Cloudflare Workers
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Run unit tests & asset/EXIF validation
+        run: npm test
+
+      - name: Install Wrangler CLI
+        run: npm install --no-save wrangler@4
+
+      - name: Deploy Sornix Estore Worker & Static Assets to Cloudflare
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ]; then
+            echo "::error::Missing CLOUDFLARE_API_TOKEN repository secret. Add it in GitHub -> Settings -> Secrets and variables -> Actions."
+            exit 1
+          fi
+          npx wrangler deploy
+
+      - name: Sync Worker runtime secrets (if configured in GitHub Secrets)
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          STORAGE_GITHUB_TOKEN: ${{ secrets.STORAGE_GITHUB_TOKEN }}
+          ADMIN_KEY: ${{ secrets.ADMIN_KEY }}
+        run: |
+          if [ -n "$STORAGE_GITHUB_TOKEN" ]; then
+            printf "%s" "$STORAGE_GITHUB_TOKEN" | npx wrangler secret put STORAGE_GITHUB_TOKEN
+          fi
+          if [ -n "$ADMIN_KEY" ]; then
+            printf "%s" "$ADMIN_KEY" | npx wrangler secret put ADMIN_KEY
+          fi

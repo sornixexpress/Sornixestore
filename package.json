@@ -1,0 +1,19 @@
+{
+  "name": "sornix-estore",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Sornix Express Webstore — GitHub-backed JSON database, media upload manager, and solar/smart-tech storefront",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "dev:cloudflare": "npx wrangler@4 dev",
+    "deploy:cloudflare": "npx wrangler@4 deploy",
+    "validate": "node scripts/validate-repo.js",
+    "test": "node --test tests/*.test.js && npm run validate"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "license": "MIT"
+}

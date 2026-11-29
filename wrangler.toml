@@ -1,0 +1,28 @@
+# Sornix Estore — Cloudflare Workers + GitHub-Backed Database & Uploads (All Free Tier)
+# Deploy manually:  npm run deploy:cloudflare   (or `npx wrangler deploy`)
+# Auto-deploy:      GitHub Actions workflow `.github/workflows/deploy-cloudflare.yml` on push to `main`
+
+name = "sornix-estore"
+main = "src/worker.js"
+compatibility_date = "2025-09-01"
+workers_dev = true
+
+# Static storefront & admin dashboard assets served directly from Cloudflare's edge
+[assets]
+directory = "public"
+binding = "ASSETS"
+html_handling = "none"
+
+# Optional custom domain on your sornix.com.ng Cloudflare zone (uncomment once ready):
+# [[routes]]
+# pattern = "store.sornix.com.ng"
+# custom_domain = true
+
+[vars]
+GITHUB_REPO = "sornixexpress/Sornixestore"
+GITHUB_BRANCH = "main"
+TIMEZONE = "Africa/Lagos"
+
+# SECRETS (set via Cloudflare Dashboard, GitHub Actions, or `npx wrangler secret put <NAME>` — never commit here):
+#   STORAGE_GITHUB_TOKEN   Fine-grained GitHub PAT with Contents: Read & Write on sornixexpress/Sornixestore
+#   ADMIN_KEY              Password to unlock /admin.html catalog, settings, and order management
